@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>AllowFailover</key>
+				<false/>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://block.invalid/dns-query</string>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>xiaote.com</string>
+					<string>api-prd.vn.cloud.tesla.cn</string>
+					<string>hermes-x2-api.prd.vn.cloud.tesla.cn</string>
+					<string>hermes-prd.vn.cloud.tesla.cn</string>
+				</array>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>特斯拉黑名单专用</string>
+			<key>PayloadIdentifier</key>
+			<string>com.local.xiaote-dns-test.77696747cf104d939b5e604302285fe5.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>DE4B808B-932B-4A10-B2EC-5899A45E2C5B</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>仅测试 xiaote.com 和指定的三个 Tesla 主机名及其子域名。移除此描述文件即可撤销。</string>
+	<key>PayloadDisplayName</key>
+	<string>特斯拉黑名单专用</string>
+	<key>PayloadIdentifier</key>
+	<string>com.local.xiaote-dns-test.77696747cf104d939b5e604302285fe5</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>2A8934BC-29D1-4B0D-8DB6-58268E6ABC9A</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
