@@ -1,26 +1,119 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="pudge-proxy 项目主页。项目开发中，首个版本尚未发布。">
-<meta name="theme-color" content="#111616">
-<title>pudge-proxy · 项目主页</title>
-<style>
-:root{color-scheme:dark;--bg:#111616;--text:#f3f1e8;--muted:#b0bbb5;--line:#3d4a44;--accent:#d6f97b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:1140px;margin:auto;padding:0 clamp(20px,5vw,64px)}header,footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:24px 0;font:14px var(--mono);border-bottom:1px solid var(--line)}a{color:inherit;text-underline-offset:.25em}a:hover{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(24px,6vw,76px);padding:clamp(50px,10vw,130px) 0 clamp(40px,8vw,96px)}.label{font:13px var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 20px}.label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;background:var(--accent)}h1{font:800 clamp(2.35rem,7.4vw,6.2rem)/.97 var(--mono);letter-spacing:-.085em;margin:0;overflow-wrap:anywhere}p{line-height:1.75}.lead{max-width:31ch;color:var(--muted);margin:24px 0 30px}.btn{display:inline-block;background:var(--accent);color:#151c11;font-weight:700;text-decoration:none;padding:12px 17px;border-radius:3px}.btn:hover{color:#111616;background:#f0ffbc}.signal{border:1px solid var(--line);background:#18201d;margin:0}.signal svg{display:block;width:100%;height:auto}.signal figcaption{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--muted)}.status{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:14px 30px;padding:28px 0 36px}.status h2{margin:0;font-size:1.15rem}.status p{margin:0;color:var(--muted)}footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}@media(max-width:690px){.hero,.status{grid-template-columns:1fr}.hero{gap:36px}.signal{max-width:420px;width:100%}}
-.tool-link{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent)}</style>
-</head>
-<body><div class="wrap">
-<header><span>pudge / proxy</span><a href="https://github.com/pudge9527/pudge-proxy">GitHub ↗</a></header>
-<main>
-<section class="hero" aria-labelledby="title">
-<div><p class="label">项目主页 / 开发中</p><h1 id="title">pudge-proxy</h1><p class="lead">这是项目的公开入口。首个版本尚未发布，源码和使用说明准备好后将在 GitHub 更新。</p><a class="btn" href="https://github.com/pudge9527/pudge-proxy">查看 GitHub 仓库 ↗</a></div>
-<figure class="signal">
-<svg aria-hidden="true" viewBox="0 0 400 248"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35453b"/></pattern></defs><rect width="400" height="248" fill="url(#grid)"/><path d="M48 160h48l48-72h112l48 72h48M144 88l30 28h52l30-28" fill="none" stroke="#809779" stroke-width="2"/><path d="M48 160h48l48-72h112l48 72h48" fill="none" stroke="#d6f97b" stroke-width="3" stroke-dasharray="5 8"/><g fill="#d6f97b"><circle cx="48" cy="160" r="6"/><circle cx="144" cy="88" r="6"/><circle cx="256" cy="88" r="6"/><circle cx="352" cy="160" r="6"/></g><g fill="#b0bbb5" font-size="11" font-family="monospace"><text x="18" y="26">PROJECT SIGNAL</text><text x="322" y="222">00 / 01</text></g></svg>
-<figcaption><span>pudge-proxy</span><span>开发中</span></figcaption></figure>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f2">
+<meta name="description" content="输入自定义域名，在浏览器中生成 iPhone DNS 黑名单描述文件。">
+<title>iPhone DNS 描述文件生成器 · pudge-proxy</title>
+<style>:root{color-scheme:light;--bg:#f7f7f2;--ink:#18211e;--dim:#4d5b53;--line:#d6ded3;--green:#caf786;--white:#fff;--error:#a11e26}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}button,input,textarea{font:inherit}button,a,input,textarea,summary{outline-offset:4px}:focus-visible{outline:2px solid #366744}.wrap{width:min(100% - 36px,820px);margin-inline:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;border-bottom:1px solid var(--line);font-size:.9rem}header strong{font:700 .96rem ui-monospace,monospace;letter-spacing:-.04em}header a{color:var(--dim)}main{padding:clamp(29px,6vw,59px) 0 30px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.075em;line-height:1.13}h2{font-size:1.04rem}.lede{margin:11px 0 26px;color:var(--dim)}.panel{padding:clamp(16px,4vw,28px);background:var(--white);border:1px solid var(--line);border-radius:21px}.field{margin-bottom:16px}label{display:block;margin:0 0 6px;font-weight:700}.optional,.muted,.hint{color:var(--dim);font-size:.84rem}.optional{font-weight:400}.hint{margin-top:5px}input,textarea{width:100%;padding:10px 12px;border:1px solid #aab9ad;border-radius:10px;background:#f9fbf7;color:var(--ink);font-size:16px}textarea{min-height:125px;resize:vertical;font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:11px;padding:8px 15px;text-decoration:none;font-weight:700;cursor:pointer}.primary{background:var(--ink);color:#fff}.primary:hover{background:#2b3b30}.secondary{border-color:var(--line);background:#fff}.secondary:hover{background:#f0f4ed}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}.actions a:not(.btn){font-size:.87rem}.error{color:var(--error);margin-top:9px;font-size:.9rem;overflow-wrap:anywhere}.result{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.result p{margin:5px 0 10px}.matched{margin:0 0 10px;color:var(--dim);font-size:.86rem}.matched summary,.guide summary{cursor:pointer;min-height:34px;align-content:center}.matched ul{margin:3px 0 7px;max-height:180px;overflow:auto;padding-left:1.3rem}.matched li{overflow-wrap:anywhere}.preset{display:flex;align-items:center;gap:12px;margin:16px 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;text-decoration:none}.preset:hover{border-color:#739378}.badge{background:var(--green);color:var(--ink);padding:2px 8px;border-radius:15px;font-size:.76rem;font-weight:700}.preset strong{flex:1}.arrow{font-size:1.2rem;color:var(--dim)}.guide{border-top:1px solid var(--line);padding-top:4px;color:var(--dim);font-size:.86rem}.guide p{margin:4px 0 8px}.guide ol{padding-left:1.3em;margin:0 0 8px}.guide li{margin-bottom:4px}@media(max-width:440px){header{padding:16px 0}.lede{margin-bottom:18px}.actions .btn{flex:1}.panel{border-radius:16px}}</style></head><body><div class="wrap">
+<header><strong>pudge-proxy</strong><a href="https://github.com/pudge9527/pudge-proxy">GitHub ↗</a></header>
+<main><h1>自定义 DNS 黑名单</h1><p class="lede">输入域名，生成 iPhone 描述文件。<br>只在浏览器内处理，不上传。</p>
+<section class="panel" aria-label="描述文件生成器">
+<form id="generator" novalidate>
+<div class="field"><label for="domains">拉黑的域名</label><textarea id="domains" maxlength="26000" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="example.com&#10;api.example.org" aria-describedby="domain-hint error"></textarea><p id="domain-hint" class="hint">每行一个，也可用逗号分隔。仅填域名，子域名会一起匹配。</p></div>
+<div class="field"><label for="profile-name">描述文件名称 <span class="optional">可选</span></label><input id="profile-name" type="text" maxlength="64" autocomplete="off" placeholder="自定义 DNS 黑名单"></div>
+<button class="btn primary" type="submit">生成描述文件</button>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+<section id="result" class="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title">描述文件已生成</h2><p class="muted">未签名，安装前可展开核对域名。</p>
+<details class="matched"><summary id="match-count">查看匹配域名</summary><ul id="match-list"></ul></details>
+<div class="actions"><a class="btn primary" id="open-profile" hidden>打开描述文件</a><a class="btn secondary" id="download" download="dns-blocklist.mobileconfig">下载 .mobileconfig</a></div>
 </section>
-<section class="status"><h2>当前状态</h2><p>项目主页已建立。代理程序尚未发布。</p></section>
-<section class="status" aria-labelledby="tools"><h2 id="tools">配置与教程</h2><div><p>iPhone 分流 DNS 描述文件。包含下载、安装和撤销说明。</p><a class="tool-link" href="./tesla-blacklist/">特斯拉黑名单专用 ↗</a></div></section>
-</main>
-<footer><span>pudge-proxy</span><a href="https://github.com/pudge9527/pudge-proxy">pudge9527 / pudge-proxy</a></footer>
-</div></body></html>
+<noscript><p class="error">请启用 JavaScript 后生成描述文件。</p></noscript>
+</section>
+<a class="preset" href="./tesla-blacklist/"><span class="badge">预设</span><strong>特斯拉黑名单专用</strong><span class="arrow" aria-hidden="true">↗</span></a>
+<details class="guide"><summary>安装与移除</summary><ol><li>在 iPhone Safari 打开描述文件；若只存到了「文件」，可把原文件发给自己，用 iPhone「邮件」打开附件。</li><li>设置 → 通用 → VPN 与设备管理 → 配置描述文件 → 安装。</li><li>设置 → 通用 → VPN 与设备管理 → DNS → 选中刚安装的配置。</li></ol><p>恢复时切回原 DNS，或在「VPN 与设备管理」移除该描述文件。</p><p>只影响匹配域名的系统 DNS 查询，不会切断旧连接；热点设备是否使用此配置需实测。</p><p><a href="https://support.apple.com/zh-cn/102400">Apple 安装说明 ↗</a></p></details>
+</main></div><script>
+(() => {
+const $ = id => document.getElementById(id);
+const form = $('generator'), input = $('domains'), name = $('profile-name');
+const result = $('result'), error = $('error'), download = $('download'), open = $('open-profile');
+const list = $('match-list'), count = $('match-count');
+const defaultName = '自定义 DNS 黑名单';
+const mime = 'application/x-apple-aspen-config';
+let objectURL = '';
+function normalizeDomains(value) {
+  const seen = new Set();
+  for (let item of value.split(/[\s,，、;；]+/u).filter(Boolean)) {
+    const original = item;
+    item = item.replace(/\.$/u, '');
+    const bad = () => { throw new Error('不是有效域名：' + original.slice(0, 64)); };
+    if (!item || /[\/\\:@#?%[\]<>*]/u.test(item)) bad();
+    let host;
+    try { host = new URL('https://' + item).hostname.toLowerCase(); } catch { bad(); }
+    host = host.replace(/\.$/u, '');
+    const labels = host.split('.');
+    if (host.length > 253 || labels.length < 2 ||
+        !/[a-z]/u.test(labels.at(-1)) ||
+        labels.some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(label))) bad();
+    seen.add(host);
+    if (seen.size > 100) throw new Error('一次最多生成 100 个不同的域名。');
+  }
+  if (!seen.size) throw new Error('至少填一个域名。');
+  return [...seen];
+}
+const escapeXML = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function buildProfile(domains, title) {
+  if (!domains.length) throw new Error('至少填一个域名。');
+  if (/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u.test(title)) throw new Error('描述文件名称含有不支持的字符。');
+  const root = crypto.randomUUID().toUpperCase(), dns = crypto.randomUUID().toUpperCase();
+  const id = 'com.pudgeproxy.dns.' + root.toLowerCase();
+  const label = escapeXML(title);
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
+    '<plist version="1.0"><dict>',
+    '<key>PayloadType</key><string>Configuration</string>',
+    '<key>PayloadVersion</key><integer>1</integer>',
+    '<key>PayloadIdentifier</key><string>' + id + '</string>',
+    '<key>PayloadUUID</key><string>' + root + '</string>',
+    '<key>PayloadDisplayName</key><string>' + label + '</string>',
+    '<key>PayloadDescription</key><string>按域名分流的 DNS 测试配置。移除描述文件即可撤销。</string>',
+    '<key>PayloadContent</key><array><dict>',
+    '<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>',
+    '<key>PayloadVersion</key><integer>1</integer>',
+    '<key>PayloadIdentifier</key><string>' + id + '.resolver</string>',
+    '<key>PayloadUUID</key><string>' + dns + '</string>',
+    '<key>PayloadDisplayName</key><string>' + label + '</string>',
+    '<key>DNSSettings</key><dict>',
+    '<key>DNSProtocol</key><string>HTTPS</string>',
+    '<key>ServerURL</key><string>https://block.invalid/dns-query</string>',
+    '<key>AllowFailover</key><false/>',
+    '<key>SupplementalMatchDomains</key><array>',
+    ...domains.map(domain => '<string>' + escapeXML(domain) + '</string>'),
+    '</array></dict></dict></array></dict></plist>', ''
+  ].join('\n');
+}
+function clear() {
+  if (objectURL) URL.revokeObjectURL(objectURL);
+  objectURL = '';
+  result.hidden = true;
+  download.removeAttribute('href');
+  open.removeAttribute('href');
+  error.hidden = true;
+  input.removeAttribute('aria-invalid');
+}
+form.addEventListener('input', clear);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  clear();
+  let domains;
+  try { domains = normalizeDomains(input.value); }
+  catch (e) { error.textContent = e.message; error.hidden = false; input.setAttribute('aria-invalid','true'); input.focus(); return; }
+  try {
+    const xml = buildProfile(domains, name.value.trim() || defaultName);
+    objectURL = URL.createObjectURL(new Blob([xml], {type:mime}));
+    download.href = objectURL;
+    open.href = objectURL;
+    open.hidden = !(/\(iPhone;\s*CPU iPhone OS /u.test(navigator.userAgent) && /Version\/[\d.]+ Mobile\/[A-Za-z0-9]+ Safari\/[\d.]+$/u.test(navigator.userAgent));
+    list.replaceChildren(...domains.map(domain => { const li = document.createElement('li'); li.textContent = domain; return li; }));
+    count.textContent = '查看匹配域名（' + domains.length + '）';
+    result.hidden = false;
+    const focus = open.hidden ? download : open;
+    focus.focus();
+  } catch (e) {
+    clear();
+    error.textContent = e.message || '生成失败，请用支持 JavaScript 的现代浏览器重试。';
+    error.hidden = false;
+  }
+});
+})();
+</script></body></html>
