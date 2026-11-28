@@ -1,119 +1,294 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f2">
-<meta name="description" content="输入自定义域名，在浏览器中生成 iPhone DNS 黑名单描述文件。">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#f7f7f2">
+<meta name="description" content="在线生成 iPhone DNS 描述文件，支持域名黑名单、加密 DNS 与按需规则。">
 <title>iPhone DNS 描述文件生成器 · pudge-proxy</title>
-<style>:root{color-scheme:light;--bg:#f7f7f2;--ink:#18211e;--dim:#4d5b53;--line:#d6ded3;--green:#caf786;--white:#fff;--error:#a11e26}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}button,input,textarea{font:inherit}button,a,input,textarea,summary{outline-offset:4px}:focus-visible{outline:2px solid #366744}.wrap{width:min(100% - 36px,820px);margin-inline:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;border-bottom:1px solid var(--line);font-size:.9rem}header strong{font:700 .96rem ui-monospace,monospace;letter-spacing:-.04em}header a{color:var(--dim)}main{padding:clamp(29px,6vw,59px) 0 30px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.075em;line-height:1.13}h2{font-size:1.04rem}.lede{margin:11px 0 26px;color:var(--dim)}.panel{padding:clamp(16px,4vw,28px);background:var(--white);border:1px solid var(--line);border-radius:21px}.field{margin-bottom:16px}label{display:block;margin:0 0 6px;font-weight:700}.optional,.muted,.hint{color:var(--dim);font-size:.84rem}.optional{font-weight:400}.hint{margin-top:5px}input,textarea{width:100%;padding:10px 12px;border:1px solid #aab9ad;border-radius:10px;background:#f9fbf7;color:var(--ink);font-size:16px}textarea{min-height:125px;resize:vertical;font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:11px;padding:8px 15px;text-decoration:none;font-weight:700;cursor:pointer}.primary{background:var(--ink);color:#fff}.primary:hover{background:#2b3b30}.secondary{border-color:var(--line);background:#fff}.secondary:hover{background:#f0f4ed}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}.actions a:not(.btn){font-size:.87rem}.error{color:var(--error);margin-top:9px;font-size:.9rem;overflow-wrap:anywhere}.result{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.result p{margin:5px 0 10px}.matched{margin:0 0 10px;color:var(--dim);font-size:.86rem}.matched summary,.guide summary{cursor:pointer;min-height:34px;align-content:center}.matched ul{margin:3px 0 7px;max-height:180px;overflow:auto;padding-left:1.3rem}.matched li{overflow-wrap:anywhere}.preset{display:flex;align-items:center;gap:12px;margin:16px 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;text-decoration:none}.preset:hover{border-color:#739378}.badge{background:var(--green);color:var(--ink);padding:2px 8px;border-radius:15px;font-size:.76rem;font-weight:700}.preset strong{flex:1}.arrow{font-size:1.2rem;color:var(--dim)}.guide{border-top:1px solid var(--line);padding-top:4px;color:var(--dim);font-size:.86rem}.guide p{margin:4px 0 8px}.guide ol{padding-left:1.3em;margin:0 0 8px}.guide li{margin-bottom:4px}@media(max-width:440px){header{padding:16px 0}.lede{margin-bottom:18px}.actions .btn{flex:1}.panel{border-radius:16px}}</style></head><body><div class="wrap">
+<style>:root{color-scheme:light;--bg:#f7f7f2;--ink:#18211e;--dim:#4d5b53;--line:#d6ded3;--green:#caf786;--white:#fff;--error:#a11e26}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}button,input,textarea{font:inherit}button,a,input,textarea,summary{outline-offset:4px}:focus-visible{outline:2px solid #366744}.wrap{width:min(100% - 36px,820px);margin-inline:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;border-bottom:1px solid var(--line);font-size:.9rem}header strong{font:700 .96rem ui-monospace,monospace;letter-spacing:-.04em}header a{color:var(--dim)}main{padding:clamp(29px,6vw,59px) 0 30px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.075em;line-height:1.13}h2{font-size:1.04rem}.lede{margin:11px 0 26px;color:var(--dim)}.panel{padding:clamp(16px,4vw,28px);background:var(--white);border:1px solid var(--line);border-radius:21px}.field{margin-bottom:16px}label{display:block;margin:0 0 6px;font-weight:700}.optional,.muted,.hint{color:var(--dim);font-size:.84rem}.optional{font-weight:400}.hint{margin-top:5px}input,textarea{width:100%;padding:10px 12px;border:1px solid #aab9ad;border-radius:10px;background:#f9fbf7;color:var(--ink);font-size:16px}textarea{min-height:125px;resize:vertical;font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:11px;padding:8px 15px;text-decoration:none;font-weight:700;cursor:pointer}.primary{background:var(--ink);color:#fff}.primary:hover{background:#2b3b30}.secondary{border-color:var(--line);background:#fff}.secondary:hover{background:#f0f4ed}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}.actions a:not(.btn){font-size:.87rem}.error{color:var(--error);margin-top:9px;font-size:.9rem;overflow-wrap:anywhere}.result{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}.result p{margin:5px 0 10px}.matched{margin:0 0 10px;color:var(--dim);font-size:.86rem}.matched summary,.guide summary{cursor:pointer;min-height:34px;align-content:center}.matched ul{margin:3px 0 7px;max-height:180px;overflow:auto;padding-left:1.3rem}.matched li{overflow-wrap:anywhere}.preset{display:flex;align-items:center;gap:12px;margin:16px 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;text-decoration:none}.preset:hover{border-color:#739378}.badge{background:var(--green);color:var(--ink);padding:2px 8px;border-radius:15px;font-size:.76rem;font-weight:700}.preset strong{flex:1}.arrow{font-size:1.2rem;color:var(--dim)}.guide{border-top:1px solid var(--line);padding-top:4px;color:var(--dim);font-size:.86rem}.guide p{margin:4px 0 8px}.guide ol{padding-left:1.3em;margin:0 0 8px}.guide li{margin-bottom:4px}@media(max-width:440px){header{padding:16px 0}.lede{margin-bottom:18px}.actions .btn{flex:1}.panel{border-radius:16px}}select{font:inherit;width:100%;min-height:46px;padding:8px 10px;border:1px solid #aab9ad;border-radius:10px;background:#f9fbf7;color:var(--ink)}fieldset{min-width:0}.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:0;border:0}.modes legend{font-weight:700;margin-bottom:6px}.modes label{margin:0;position:relative;cursor:pointer}.modes input{position:absolute;width:1px;height:1px;opacity:0}.modes span{display:block;text-align:center;border:1px solid var(--line);border-radius:11px;padding:10px 6px}.modes input:checked+span{background:#edf9df;border-color:#739378}.modes input:focus-visible+span{outline:2px solid #366744;outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.advanced,.nested{border-top:1px solid var(--line);padding:8px 0}.advanced{margin-bottom:14px}.advanced summary{font-weight:650;cursor:pointer;padding:5px 0}.advanced>div:first-of-type{margin-top:8px}.check{display:flex;align-items:center;gap:8px;font-size:.9rem;flex-wrap:wrap}.check input{width:18px;height:18px;accent-color:#366744}.rule{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.rule legend{font-weight:700}.rule textarea{min-height:72px;font:inherit}.rule label{font-size:.88rem;margin:0}.rule input,.rule select,.rule textarea{margin-top:4px}.compact{font-size:.85rem;min-height:38px}.param{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px;margin:8px 0}.params{background:#f7f9f4;padding:8px;border-radius:8px}@media(max-width:550px){.row,.param{grid-template-columns:1fr}.param button{justify-self:start}}</style></head><body><div class="wrap">
 <header><strong>pudge-proxy</strong><a href="https://github.com/pudge9527/pudge-proxy">GitHub ↗</a></header>
-<main><h1>自定义 DNS 黑名单</h1><p class="lede">输入域名，生成 iPhone 描述文件。<br>只在浏览器内处理，不上传。</p>
+<main><h1>DNS 描述文件生成器</h1><p class="lede">域名黑名单与自定义加密 DNS。只在浏览器内处理。</p>
 <section class="panel" aria-label="描述文件生成器">
-<form id="generator" novalidate>
-<div class="field"><label for="domains">拉黑的域名</label><textarea id="domains" maxlength="26000" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="example.com&#10;api.example.org" aria-describedby="domain-hint error"></textarea><p id="domain-hint" class="hint">每行一个，也可用逗号分隔。仅填域名，子域名会一起匹配。</p></div>
-<div class="field"><label for="profile-name">描述文件名称 <span class="optional">可选</span></label><input id="profile-name" type="text" maxlength="64" autocomplete="off" placeholder="自定义 DNS 黑名单"></div>
-<button class="btn primary" type="submit">生成描述文件</button>
+
+<form id="generator" novalidate autocomplete="off">
+<fieldset class="modes"><legend>生成模式</legend>
+<label><input type="radio" name="mode" id="block" value="block" checked><span>域名黑名单</span></label>
+<label><input type="radio" name="mode" id="custom" value="custom"><span>自定义 DNS</span></label>
+</fieldset>
+<div id="resolver" hidden>
+<div class="field row"><div><label for="protocol">协议</label><select id="protocol"><option value="HTTPS">DoH · HTTPS</option><option value="TLS">DoT · TLS</option></select></div>
+<div id="https-field"><label for="server-url">DoH 地址</label><input id="server-url" type="text" placeholder="https://dns.example.com/dns-query" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"></div>
+<div id="tls-field" hidden><label for="server-name">DoT 主机名</label><input id="server-name" type="text" placeholder="dns.example.com" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"></div></div>
+</div>
+<div class="field"><label for="domains" id="domains-label">拉黑的域名</label><textarea id="domains" maxlength="26000" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" placeholder="example.com&#10;api.example.org" aria-describedby="domain-hint"></textarea><p id="domain-hint" class="hint">每行一个，子域名一起匹配。</p></div>
+<div class="field"><label for="profile-name">描述文件名称 <span class="optional">可选</span></label><input id="profile-name" maxlength="64" placeholder="自定义 DNS 黑名单"></div>
+<details id="advanced" class="advanced" hidden>
+<summary>高级设置</summary>
+<div class="field"><label for="addresses">DNS 服务器 IP <span class='optional'>可选</span></label><input id="addresses" type="text" placeholder="192.0.2.53, 2001:db8::53" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"><p class="hint">可填多个 IPv4／IPv6。留空按服务器地址解析。</p></div>
+<label class="check"><input type="checkbox" id="failover"> 失败时回退到系统 DNS <span class="optional">iOS 26+</span></label>
+<label class="check"><input type="checkbox" id="prevent"> 禁止停用此 DNS <span class="optional">仅受监督设备</span></label>
+<details class="nested"><summary>客户端证书 <span class="optional">iOS 16+</span></summary>
+<div class="field"><label for="identity">导入 PKCS #12</label><input id="identity" type="file" accept=".p12,.pfx,application/x-pkcs12"><p class="hint">证书和私钥只在本地处理，会打包进描述文件。密码不写入文件，请勿公开分享。</p></div>
+<div class="field"><label for="identity-uuid">或填写证书载荷 UUID</label><input id="identity-uuid" type="text" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off"><p class="hint">仅供和匹配的证书载荷合并时使用。单有 UUID 不会安装证书。</p></div>
+</details>
+<details class="nested"><summary>按需规则</summary>
+<p class="hint">从上到下匹配；不带条件的兜底规则放最后。</p>
+<div id="rules"></div><button type="button" class="btn secondary compact" id="add-rule">＋ 添加规则</button>
+</details>
+</details>
+<button class="btn primary" id="generate" type="submit">生成描述文件</button>
 <p id="error" class="error" role="alert" hidden></p>
 </form>
+<template id="rule-template">
+<fieldset class="rule"><legend></legend>
+<div class="row field"><label>匹配时<select data-key="Action"><option value="Connect">启用 DNS</option><option value="Disconnect">不启用 DNS</option><option value="EvaluateConnection">按域名判断</option></select></label>
+<label>网络类型<select data-key="InterfaceTypeMatch"><option value="">不限</option><option value="WiFi">Wi‑Fi</option><option value="Cellular">蜂窝网络</option><option value="Ethernet">以太网</option></select></label></div>
+<div class="row field"><label>Wi‑Fi 名称 <span class="optional">每行一个</span><textarea rows="2" data-key="SSIDMatch" placeholder="家庭 Wi‑Fi"></textarea></label>
+<label>网络搜索域<input data-key="DNSDomainMatch" placeholder="example.com"></label></div>
+<div class="row field"><label>网络 DNS 地址匹配<input data-key="DNSServerAddressMatch" placeholder="192.0.2.* 或 2001:db8::*"></label>
+<label>探测 URL<input data-key="URLStringProbe" placeholder="https://example.com/check"></label></div>
+<div class="params field" hidden><p class="hint">设置这些域名是否使用此 DNS，不是访问黑白名单。</p><div class="param-list"></div><button type="button" class="btn secondary compact" data-act="add-param">＋ 添加域名条件</button></div>
+<div class="actions"><button type="button" class="btn secondary compact" data-act="up">↑ 上移</button><button type="button" class="btn secondary compact" data-act="down">↓ 下移</button><button type="button" class="btn secondary compact" data-act="remove">删除</button></div>
+</fieldset>
+</template>
+<template id="param-template"><div class="param"><label>查询域名<input data-key="Domains" placeholder="example.com"></label><label>处理方式<select data-key="DomainAction"><option value="NeverConnect">不使用此 DNS</option><option value="ConnectIfNeeded">按需使用此 DNS</option></select></label><button type="button" class="btn secondary compact" data-act="remove-param">移除</button></div></template>
 <section id="result" class="result" aria-labelledby="result-title" hidden>
-<h2 id="result-title">描述文件已生成</h2><p class="muted">未签名，安装前可展开核对域名。</p>
+<h2 id="result-title">描述文件已生成</h2><p class="muted" id="result-summary"></p>
 <details class="matched"><summary id="match-count">查看匹配域名</summary><ul id="match-list"></ul></details>
-<div class="actions"><a class="btn primary" id="open-profile" hidden>打开描述文件</a><a class="btn secondary" id="download" download="dns-blocklist.mobileconfig">下载 .mobileconfig</a></div>
+<div class="actions"><a class="btn primary" id="open-profile" hidden>打开描述文件</a><a class="btn secondary" id="download" download="dns-settings.mobileconfig">下载 .mobileconfig</a></div>
 </section>
 <noscript><p class="error">请启用 JavaScript 后生成描述文件。</p></noscript>
 </section>
 <a class="preset" href="./tesla-blacklist/"><span class="badge">预设</span><strong>特斯拉黑名单专用</strong><span class="arrow" aria-hidden="true">↗</span></a>
-<details class="guide"><summary>安装与移除</summary><ol><li>在 iPhone Safari 打开描述文件；若只存到了「文件」，可把原文件发给自己，用 iPhone「邮件」打开附件。</li><li>设置 → 通用 → VPN 与设备管理 → 配置描述文件 → 安装。</li><li>设置 → 通用 → VPN 与设备管理 → DNS → 选中刚安装的配置。</li></ol><p>恢复时切回原 DNS，或在「VPN 与设备管理」移除该描述文件。</p><p>只影响匹配域名的系统 DNS 查询，不会切断旧连接；热点设备是否使用此配置需实测。</p><p><a href="https://support.apple.com/zh-cn/102400">Apple 安装说明 ↗</a></p></details>
+<details class="guide"><summary>安装与移除</summary><ol><li>在 iPhone Safari 打开描述文件；若只存到了「文件」，可把原文件发给自己，用 iPhone「邮件」打开附件。</li><li>设置 → 通用 → VPN 与设备管理 → 配置描述文件 → 安装。</li><li>设置 → 通用 → VPN 与设备管理 → DNS → 选中刚安装的配置。</li></ol><p>恢复时切回原 DNS，或在「VPN 与设备管理」移除该描述文件。</p><p>只影响系统 DNS 查询，不会切断旧连接；热点设备是否使用此配置需实测。</p><p><a href="https://support.apple.com/zh-cn/102400">Apple 安装说明 ↗</a> · <a href="https://developer.apple.com/documentation/devicemanagement/dnssettings">DNS 配置字段 ↗</a></p><p>此工具导出传统 .mobileconfig；苹果自 iOS 27 起将此 DNS 配置类型标为弃用，尚不等于移除。</p></details>
 </main></div><script>
+
 (() => {
+'use strict';
 const $ = id => document.getElementById(id);
-const form = $('generator'), input = $('domains'), name = $('profile-name');
-const result = $('result'), error = $('error'), download = $('download'), open = $('open-profile');
-const list = $('match-list'), count = $('match-count');
-const defaultName = '自定义 DNS 黑名单';
-const mime = 'application/x-apple-aspen-config';
-let objectURL = '';
-function normalizeDomains(value) {
-  const seen = new Set();
-  for (let item of value.split(/[\s,，、;；]+/u).filter(Boolean)) {
-    const original = item;
-    item = item.replace(/\.$/u, '');
-    const bad = () => { throw new Error('不是有效域名：' + original.slice(0, 64)); };
-    if (!item || /[\/\\:@#?%[\]<>*]/u.test(item)) bad();
-    let host;
-    try { host = new URL('https://' + item).hostname.toLowerCase(); } catch { bad(); }
-    host = host.replace(/\.$/u, '');
-    const labels = host.split('.');
-    if (host.length > 253 || labels.length < 2 ||
-        !/[a-z]/u.test(labels.at(-1)) ||
-        labels.some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(label))) bad();
-    seen.add(host);
-    if (seen.size > 100) throw new Error('一次最多生成 100 个不同的域名。');
+const form = $('generator'), rules = $('rules'), result = $('result');
+const error = $('error'), download = $('download'), open = $('open-profile');
+let objectURL = '', revision = 0;
+const uuid = () => crypto.randomUUID().toUpperCase();
+const invalid = message => { throw new Error(message); };
+const tokens = value => [...new Set(value.split(/[\s,，、;；]+/u).filter(Boolean))];
+const lines = value => [...new Set(value.split(/\r?\n/u).map(s => s.trim()).filter(Boolean))];
+const short = s => s.slice(0, 85);
+function host(raw, {wild = false, single = false} = {}) {
+  const prefix = wild && raw.startsWith('*.') ? '*.' : '';
+  const item = raw.slice(prefix.length).replace(/\.$/u, '');
+  const bad = () => invalid('不是有效域名：' + short(raw));
+  if (!item || /[\/\\:@#?%[\]<>*\s]/u.test(item)) bad();
+  let normalized;
+  try { normalized = new URL('https://' + item).hostname.toLowerCase().replace(/\.$/u, ''); }
+  catch { bad(); }
+  const labels = normalized.split('.');
+  if (normalized.length > 253 || (!single && labels.length < 2) || !/[a-z]/u.test(labels.at(-1)) ||
+      labels.some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(label))) bad();
+  return prefix + normalized;
+}
+function domains(value, options) {
+  const normalized = [...new Set(tokens(value).map(item => host(item, options)))];
+  if (normalized.length > 100) invalid('每个域名列表最多支持 100 个不同的域名。');
+  return normalized;
+}
+const ipv4 = parts => parts.every(x => /^(0|[1-9]\d{0,2})$/u.test(x) && Number(x) <= 255);
+function address(raw, wildcard = false) {
+  const bad = () => invalid('不是有效的 DNS IP 地址：' + short(raw));
+  if (raw.includes('*')) {
+    if (!wildcard || !raw.endsWith('*') || raw.indexOf('*') !== raw.length - 1) bad();
+    const prefix = raw.slice(0, -1);
+    if (prefix.endsWith('.') && /^(?:\d{1,3}\.){1,3}$/u.test(prefix) && ipv4(prefix.slice(0,-1).split('.'))) return raw;
+    if (!prefix.endsWith(':') || !/^[a-f0-9:]+$/iu.test(prefix)) bad();
+    try { address(prefix + '0'); } catch { address(prefix + ':0'); }
+    return raw;
   }
-  if (!seen.size) throw new Error('至少填一个域名。');
-  return [...seen];
+  if (raw.includes(':') && /^[a-f0-9:.]+$/iu.test(raw)) {
+    try { return new URL('http://['+raw+']').hostname.slice(1,-1); } catch { bad(); }
+  }
+  const parts = raw.split('.');
+  if (parts.length !== 4 || !ipv4(parts)) bad();
+  return raw;
 }
-const escapeXML = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-function buildProfile(domains, title) {
-  if (!domains.length) throw new Error('至少填一个域名。');
-  if (/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u.test(title)) throw new Error('描述文件名称含有不支持的字符。');
-  const root = crypto.randomUUID().toUpperCase(), dns = crypto.randomUUID().toUpperCase();
-  const id = 'com.pudgeproxy.dns.' + root.toLowerCase();
-  const label = escapeXML(title);
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
-    '<plist version="1.0"><dict>',
-    '<key>PayloadType</key><string>Configuration</string>',
-    '<key>PayloadVersion</key><integer>1</integer>',
-    '<key>PayloadIdentifier</key><string>' + id + '</string>',
-    '<key>PayloadUUID</key><string>' + root + '</string>',
-    '<key>PayloadDisplayName</key><string>' + label + '</string>',
-    '<key>PayloadDescription</key><string>按域名分流的 DNS 测试配置。移除描述文件即可撤销。</string>',
-    '<key>PayloadContent</key><array><dict>',
-    '<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>',
-    '<key>PayloadVersion</key><integer>1</integer>',
-    '<key>PayloadIdentifier</key><string>' + id + '.resolver</string>',
-    '<key>PayloadUUID</key><string>' + dns + '</string>',
-    '<key>PayloadDisplayName</key><string>' + label + '</string>',
-    '<key>DNSSettings</key><dict>',
-    '<key>DNSProtocol</key><string>HTTPS</string>',
-    '<key>ServerURL</key><string>https://block.invalid/dns-query</string>',
-    '<key>AllowFailover</key><false/>',
-    '<key>SupplementalMatchDomains</key><array>',
-    ...domains.map(domain => '<string>' + escapeXML(domain) + '</string>'),
-    '</array></dict></dict></array></dict></plist>', ''
-  ].join('\n');
+function checkedURL(raw, httpsOnly, template = false) {
+  let parsed;
+  try {
+    if (/\s|\\/u.test(raw) || !/^https?:\/\//iu.test(raw)) throw new Error();
+    // A DoH endpoint may be an RFC 8484 URI template; validate its literal URL parts.
+    const probe = template ? raw.replace(/\{[+#./;?&]?[A-Za-z0-9_%.,:*-]+\}/gu, '') : raw;
+    if (/[{}]/u.test(probe) || (template && !/^https:\/\/[^/?#{]+(?:[/?]|\{[?/]|\s*$)/iu.test(raw))) throw new Error();
+    parsed = new URL(probe);
+    if ((httpsOnly && parsed.protocol !== 'https:') || parsed.username || parsed.password || parsed.hash || raw.includes('#')) throw new Error();
+  } catch { invalid(httpsOnly ? '请填写有效的 HTTPS DoH 地址。' : '请填写有效的 HTTP 或 HTTPS 探测地址。'); }
+  return raw;
 }
-function clear() {
+const escapeXML = value => {
+  if (/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u.test(value)) invalid('配置含有不支持的字符。');
+  return value.replace(/[&<>"'\r]/gu,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;','\r':'&#13;'}[c]));
+};
+class Data { constructor(base64) { this.base64 = base64; } }
+function plist(value) {
+  if (value instanceof Data) return '<data>' + value.base64 + '</data>';
+  if (typeof value === 'string') return '<string>' + escapeXML(value) + '</string>';
+  if (typeof value === 'boolean') return value ? '<true/>' : '<false/>';
+  if (Number.isInteger(value)) return '<integer>' + value + '</integer>';
+  if (Array.isArray(value)) return '<array>\n' + value.map(plist).join('\n') + '\n</array>';
+  return '<dict>\n' + Object.entries(value).map(([k,v]) => '<key>' + escapeXML(k) + '</key>' + plist(v)).join('\n') + '\n</dict>';
+}
+function buildProfile({title, settings, onDemand, prevent, identity, identityUUID}) {
+  const root = uuid(), id = 'com.pudgeproxy.dns.' + root.toLowerCase();
+  const payload = (type, ident, uid, title) => ({
+    PayloadType:type, PayloadIdentifier:ident, PayloadUUID:uid, PayloadVersion:1, PayloadDisplayName:title
+  });
+  const contents = [];
+  const dns = {...payload('com.apple.dnsSettings.managed',id+'.resolver',uuid(),title), DNSSettings:{...settings}};
+  if (identity) {
+    const cert = uuid();
+    contents.push({...payload('com.apple.security.pkcs12',id+'.identity',cert,'DNS 客户端证书'),
+      PayloadCertificateFileName:identity.name, PayloadContent:new Data(identity.base64)});
+    dns.DNSSettings.PayloadCertificateUUID = cert;
+  } else if (identityUUID) dns.DNSSettings.PayloadCertificateUUID = identityUUID;
+  if (onDemand.length) dns.OnDemandRules = onDemand;
+  if (prevent) dns.ProhibitDisablement = true;
+  contents.push(dns);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+
+    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'+
+    '<plist version="1.0">\n'+plist({...payload('Configuration',id,root,title),
+      PayloadDescription:'加密 DNS 配置。移除描述文件即可撤销。',PayloadContent:contents})+'\n</plist>\n';
+}
+const q = (parent, key) => parent.querySelector('[data-key="'+key+'"]');
+const get = (parent, key) => q(parent, key).value.trim();
+function ruleValue(row) {
+  const Action = get(row,'Action'), InterfaceTypeMatch = get(row,'InterfaceTypeMatch');
+  const out = {Action};
+  const ssids = lines(q(row,'SSIDMatch').value);
+  if (ssids.length && InterfaceTypeMatch && InterfaceTypeMatch !== 'WiFi') invalid('填了 Wi‑Fi 名称的规则，网络类型须为不限或 Wi‑Fi。');
+  if (ssids.length) out.SSIDMatch = ssids;
+  if (InterfaceTypeMatch) out.InterfaceTypeMatch = InterfaceTypeMatch;
+  const search = domains(get(row,'DNSDomainMatch'),{wild:true,single:true});
+  if (search.length) out.DNSDomainMatch = search;
+  const ips = tokens(get(row,'DNSServerAddressMatch')).map(ip => address(ip,true));
+  if (ips.length) out.DNSServerAddressMatch = [...new Set(ips)];
+  const probe = get(row,'URLStringProbe');
+  if (probe) out.URLStringProbe = checkedURL(probe,false);
+  if (Action === 'EvaluateConnection') {
+    const params = [...row.querySelectorAll('.param')].map(param => {
+      const Domains = domains(get(param,'Domains'),{wild:true,single:true});
+      if (!Domains.length) invalid('请给每条域名条件填写至少一个域名。');
+      return {Domains, DomainAction:get(param,'DomainAction')};
+    });
+    if (!params.length) invalid('「按域名判断」至少需要一个域名条件。');
+    out.ActionParameters = params;
+  }
+  return out;
+}
+async function readIdentity(file) {
+  if (!/\.(p12|pfx)$/iu.test(file.name) || !file.size || file.size > 1024*1024) invalid('请选择不超过 1 MB 的 .p12 或 .pfx 文件。');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes[0] !== 0x30) invalid('文件不像 PKCS #12。请选用正确的客户端证书文件。');
+  let raw = '';
+  for (let i=0; i<bytes.length; i+=4096) raw += String.fromCharCode(...bytes.subarray(i,i+4096));
+  return {name:file.name, base64:btoa(raw)};
+}
+function invalidate() {
+  ++revision;
   if (objectURL) URL.revokeObjectURL(objectURL);
   objectURL = '';
   result.hidden = true;
-  download.removeAttribute('href');
-  open.removeAttribute('href');
+  download.removeAttribute('href'); open.removeAttribute('href');
   error.hidden = true;
-  input.removeAttribute('aria-invalid');
 }
-form.addEventListener('input', clear);
-form.addEventListener('submit', event => {
+function syncMode() {
+  const custom = $('custom').checked, doh = $('protocol').value === 'HTTPS';
+  $('resolver').hidden = !custom; $('advanced').hidden = !custom;
+  $('https-field').hidden = !doh; $('tls-field').hidden = doh;
+  $('domains-label').textContent = custom ? '匹配域名（可选）' : '拉黑的域名';
+  $('domain-hint').textContent = custom ? '留空则用于所有域名；填写后只匹配这些域名及子域名。' : '每行一个，子域名一起匹配。';
+  $('profile-name').placeholder = custom ? '自定义加密 DNS' : '自定义 DNS 黑名单';
+}
+function appendParam(row) {
+  const p = $('param-template').content.firstElementChild.cloneNode(true);
+  row.querySelector('.param-list').append(p);
+  return p;
+}
+function refreshRules() {
+  [...rules.children].forEach((row,i,all) => {
+    row.querySelector('legend').textContent = '规则 '+(i+1);
+    row.querySelector('[data-act=up]').disabled = i === 0;
+    row.querySelector('[data-act=down]').disabled = i === all.length-1;
+  });
+}
+$('add-rule').addEventListener('click',() => {
+  invalidate();
+  const row = $('rule-template').content.firstElementChild.cloneNode(true);
+  rules.append(row); refreshRules(); q(row,'Action').focus();
+});
+rules.addEventListener('change', e => {
+  if (e.target.dataset.key !== 'Action') return;
+  const row = e.target.closest('.rule'), enabled = e.target.value === 'EvaluateConnection';
+  row.querySelector('.params').hidden = !enabled;
+  if (enabled && !row.querySelector('.param')) appendParam(row);
+});
+rules.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const row = btn.closest('.rule');
+  switch(btn.dataset.act) {
+    case 'add-param': q(appendParam(row),'Domains').focus(); break;
+    case 'remove-param': btn.closest('.param').remove(); row.querySelector('[data-act=add-param]').focus(); break;
+    case 'remove': row.remove(); $('add-rule').focus(); break;
+    case 'up': if (row.previousElementSibling) rules.insertBefore(row,row.previousElementSibling); q(row,'Action').focus(); break;
+    case 'down': if (row.nextElementSibling) rules.insertBefore(row.nextElementSibling,row); q(row,'Action').focus(); break;
+  }
+  refreshRules(); invalidate();
+});
+form.addEventListener('input',invalidate);
+form.addEventListener('change',() => { syncMode(); invalidate(); });
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  clear();
-  let domains;
-  try { domains = normalizeDomains(input.value); }
-  catch (e) { error.textContent = e.message; error.hidden = false; input.setAttribute('aria-invalid','true'); input.focus(); return; }
+  invalidate();
+  const ticket = revision;
   try {
-    const xml = buildProfile(domains, name.value.trim() || defaultName);
-    objectURL = URL.createObjectURL(new Blob([xml], {type:mime}));
-    download.href = objectURL;
-    open.href = objectURL;
+    const custom = $('custom').checked;
+    const selected = domains($('domains').value,{wild:true});
+    if (!custom && !selected.length) invalid('至少填一个要拉黑的域名。');
+    const title = $('profile-name').value.trim() || $('profile-name').placeholder;
+    const settings = {DNSProtocol: custom ? $('protocol').value : 'HTTPS', AllowFailover: custom && $('failover').checked};
+    if (selected.length) settings.SupplementalMatchDomains = selected;
+    if (!custom) settings.ServerURL = 'https://block.invalid/dns-query';
+    else if (settings.DNSProtocol === 'HTTPS') settings.ServerURL = checkedURL($('server-url').value.trim(),true,true);
+    else settings.ServerName = host($('server-name').value.trim(),{single:true});
+    let onDemand = [], identity, identityUUID = '';
+    const prevent = custom && $('prevent').checked;
+    if (custom) {
+      const ips = tokens($('addresses').value).map(ip=>address(ip));
+      if (ips.length) settings.ServerAddresses = [...new Set(ips)];
+      onDemand = [...rules.children].map((row,i) => {
+        try { return ruleValue(row); } catch (err) { invalid('规则 '+(i+1)+'：'+err.message); }
+      });
+      const file = $('identity').files[0];
+      identityUUID = $('identity-uuid').value.trim();
+      if (file && identityUUID) invalid('客户端证书和证书 UUID 请只选一种。');
+      if (identityUUID && !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(identityUUID)) invalid('请填写有效的证书 UUID。');
+      if (file) identity = await readIdentity(file);
+    }
+    if (ticket !== revision) return;
+    const xml = buildProfile({title,settings,onDemand,prevent,identity,identityUUID});
+    objectURL = URL.createObjectURL(new Blob([xml],{type:'application/x-apple-aspen-config'}));
+    download.href = open.href = objectURL;
+    download.download = custom ? 'dns-settings.mobileconfig' : 'dns-blocklist.mobileconfig';
     open.hidden = !(/\(iPhone;\s*CPU iPhone OS /u.test(navigator.userAgent) && /Version\/[\d.]+ Mobile\/[A-Za-z0-9]+ Safari\/[\d.]+$/u.test(navigator.userAgent));
-    list.replaceChildren(...domains.map(domain => { const li = document.createElement('li'); li.textContent = domain; return li; }));
-    count.textContent = '查看匹配域名（' + domains.length + '）';
+    $('match-list').replaceChildren(...selected.map(domain=>{const li=document.createElement('li');li.textContent=domain;return li;}));
+    $('match-count').textContent = '匹配域名（'+selected.length+'）';
+    $('match-count').parentElement.hidden = !selected.length;
+    const scope = selected.length ? selected.length+' 个域名及其子域名' : '所有域名';
+    $('result-summary').textContent = (custom ? (settings.DNSProtocol === 'HTTPS' ? 'DoH' : 'DoT') + ' · ' : '黑名单 · ')+scope+
+      (onDemand.length ? ' · '+onDemand.length+' 条按需规则' : '') + ' · 未签名'+(identity ? ' · 含客户端私钥，请勿分享' : '');
     result.hidden = false;
-    const focus = open.hidden ? download : open;
-    focus.focus();
-  } catch (e) {
-    clear();
-    error.textContent = e.message || '生成失败，请用支持 JavaScript 的现代浏览器重试。';
-    error.hidden = false;
+    (open.hidden ? download : open).focus();
+  } catch(err) {
+    if (ticket !== revision) return;
+    error.textContent = err.message; error.hidden = false;
   }
 });
+syncMode();
 })();
+
 </script></body></html>
