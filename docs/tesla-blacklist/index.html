@@ -9,6 +9,7 @@
 .browser-gate{padding-top:clamp(25px,12vh,110px)}.browser-gate .hero{grid-template-columns:1fr}.browser-gate h1{font-size:clamp(1.65rem,5vw,2.65rem)}
 .wizard-progress{font-size:.875rem;color:var(--muted);margin:0 0 8px}.wizard-steps{display:block}.wizard-steps>li[hidden],.wizard-nav>button[hidden]{display:none}.wizard-steps figure{display:block;padding:16px}.wizard-steps .step-title h2{font-size:1.125rem;margin:0}.wizard-steps .step-title h2:focus{outline:none}.wizard-steps .mock{margin:10px 0;max-width:350px}.wizard-steps figcaption{padding:0}.wizard-download{margin-top:13px}.wizard-nav{display:flex;justify-content:space-between;gap:12px;margin-top:10px}.wizard-nav button{min-height:44px;padding:7px 15px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.wizard-nav button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.wizard-nav button:disabled{opacity:.45;cursor:default}.wizard-nav .primary{background:var(--blue);border-color:var(--blue);color:white;margin-left:auto}
 .wizard-download{margin:0 0 8px}.wrap{padding-bottom:18px}
+.wizard-indicator{display:flex;gap:5px;align-items:center;margin:0 0 9px;height:9px}.wizard-indicator i{display:block;width:7px;height:7px;border-radius:20px;background:#9da9bc;transition:width .2s ease,background-color .2s ease}.wizard-indicator[data-step="1"] i:nth-child(1),.wizard-indicator[data-step="2"] i:nth-child(2),.wizard-indicator[data-step="3"] i:nth-child(3){width:20px;background:var(--blue)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.wizard-steps>li:not([hidden]) figure{animation:step-in .22s ease-out both}@keyframes step-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.wizard-nav button{display:inline-grid;place-items:center;min-width:44px;padding:7px 12px}.wizard-nav button:disabled{visibility:hidden}@media(prefers-reduced-motion:reduce){.wizard-steps>li:not([hidden]) figure{animation:none}.wizard-indicator i{transition:none}}
 </style></head><body>
 <main id="browser-gate" class="wrap browser-gate">
 <section class="hero" aria-labelledby="browser-gate-title"><div><h1 id="browser-gate-title">请用 iPhone 的 Safari 打开</h1><noscript><p>使用 iPhone Safari 时，请启用 JavaScript。</p></noscript></div></section>
@@ -19,13 +20,14 @@
 <main>
 <section class="hero" aria-labelledby="title"><div><h1 id="title">特斯拉黑名单专用</h1></div></section>
 <section class="how" aria-label="安装向导">
-<p class="wizard-progress" id="wizard-progress" role="status" aria-atomic="true">第 1 步 / 共 3 步</p>
+<div class="wizard-indicator" id="wizard-dots" data-step="1" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="sr-only" id="wizard-progress" role="status" aria-atomic="true">第 1 步 / 共 3 步</p>
 <ol class="steps wizard-steps" role="list" id="wizard-steps">
-<li><figure><div class="step-title"><h2 tabindex="-1">下载</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">Safari 下载提示</div><div class="mock-row"><b>允许</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg></div></div><div class="wizard-download"><a class="download" href="./tesla-blacklist.mobileconfig"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg>下载描述文件</a></div><figcaption>如有提示，点「允许」。</figcaption></figure></li>
-<li hidden><figure><div class="step-title"><h2 tabindex="-1">安装</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">设置</div><div class="mock-row"><b>已下载描述文件</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div></div><figcaption>设置 → 已下载描述文件 → 安装</figcaption></figure></li>
-<li hidden><figure><div class="step-title"><h2 tabindex="-1">启用</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">DNS</div><div class="mock-row"><b>特斯拉黑名单专用</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div></div><figcaption>设置 → 通用 → VPN 与设备管理 → DNS</figcaption></figure></li>
+<li><figure><div class="step-title"><h2 tabindex="-1">下载</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">如有系统提示</div><div class="mock-row"><b>允许</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg></div></div><div class="wizard-download"><a class="download" href="./tesla-blacklist.mobileconfig"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg>下载描述文件</a></div><figcaption class="sr-only">如有系统提示，点「允许」。</figcaption></figure></li>
+<li hidden><figure><div class="step-title"><h2 tabindex="-1">安装</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">设置</div><div class="mock-row"><b>已下载描述文件</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></div></div><figcaption>点「安装」。</figcaption></figure></li>
+<li hidden><figure><div class="step-title"><h2 tabindex="-1">启用</h2></div><div class="mock" aria-hidden="true"><div class="mock-label">DNS</div><div class="mock-row"><b>特斯拉黑名单专用</b><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div></div><figcaption>通用 → VPN 与设备管理 → DNS</figcaption></figure></li>
 </ol>
-<div class="wizard-nav"><button type="button" id="wizard-back" disabled>上一步</button><button type="button" class="primary" id="wizard-next">下一步</button></div>
+<div class="wizard-nav"><button type="button" id="wizard-back" aria-label="上一步" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button><button type="button" class="primary" id="wizard-next" aria-label="下一步"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
 </section>
 <p class="notice">仅停车测试，测完切回原 DNS。</p>
 <details class="help"><summary>帮助 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -51,12 +53,14 @@
   const back = document.getElementById('wizard-back');
   const next = document.getElementById('wizard-next');
   const progress = document.getElementById('wizard-progress');
+  const dots = document.getElementById('wizard-dots');
   let current = 0;
   function show(step) {
     if (step < 0 || step >= panels.length) return;
     current = step;
     panels.forEach((panel, index) => { panel.hidden = index !== current; });
     progress.textContent = '第 ' + (current + 1) + ' 步 / 共 ' + panels.length + ' 步';
+    dots.dataset.step = String(current + 1);
     back.disabled = current === 0;
     next.hidden = current === panels.length - 1;
     panels[current].querySelector('h2').focus();
