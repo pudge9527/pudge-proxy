@@ -15,3 +15,9 @@
 3. 前往「设置 → 通用 → VPN 与设备管理 → DNS」，选中刚安装的配置。
 
 想恢复原来的设置，切回原 DNS 或移除描述文件。配置只影响系统 DNS 查询；连接 iPhone 热点的设备是否生效，以实测为准。
+
+## 请我喝杯咖啡
+
+微信扫一扫，自愿支持开源。[打开赞赏页](https://pudge9527.github.io/pudge-proxy/sponsor/)
+
+<img src="docs/sponsor/wechat-appreciation.jpeg" width="200" alt="pudge-proxy 微信赞赏码">
